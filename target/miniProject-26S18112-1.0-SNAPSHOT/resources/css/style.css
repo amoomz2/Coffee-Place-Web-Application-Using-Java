@@ -1,0 +1,151 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 23, 2024, 8:37:31 PM
+    Author     : 96894
+*/
+
+.p {
+    height: auto;
+    background-color: #fadac0;  
+    background-image: linear-gradient(#fadac0, #E6CDAE); /* Adjust the gradient if needed */
+    color: #EEEEEE;
+    text-align: center;
+    font-size: 30px;
+}
+.img {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  width: 200px;
+}
+.button {
+  margin-right: 70px;
+  background-color:#B0BEC5; 
+  border:2px solid white;
+  color: black;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+.inp{
+  border: 2px solid #D28140;
+  border-radius: 9px;
+  margin: 8px 0;
+ font-size: 20px;
+width: 100%;
+}
+.lable{
+    font-size: 20px;
+    font-weight: bold;
+   
+}
+.btn {
+  
+  background-color:#D28140; 
+  border: 2px solid black;
+  color: black;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+}
+.table{
+  border-collapse: collapse;
+  width: 100%;
+  padding: 6px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 20px;
+  font-weight: bold;
+border: 5px solid white;
+height: auto;
+
+background-color: #E6CDAE;
+}
+.header{
+color:#D28140;
+  font-size: 25px;
+  font-weight: bold;
+  
+}
+.tadmin{
+  border-collapse: collapse;
+  width: 100%;
+  padding: 6px;
+  text-align: left;
+  font-size: 18px;
+border: 5px solid #D28140;
+height: auto;
+}
+.head{
+color:#1569C7;
+  font-size: 25px;
+  font-weight: bold;
+  
+}
+.btnd{
+  
+  background-color:#D28140; 
+  border: 2px solid black;
+  color: black;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+}
+.h{
+color:#1569C7;
+  font-size: 50px;
+  font-weight: bold;
+  
+}
+.imgc{
+   width: 70px;
+   height: 70px;
+float: right;
+}
+.cbtn{
+  
+  background-color:#B0BEC5; 
+  border: 2px solid black;
+  color: black;
+  padding: 13px 30px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+}
+.hs{
+color:black;
+  font-size: 30px;
+  font-weight: bold;
+  color: #8BA6E9;
+  
+}
+.img2{
+
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+
+}
+.footer {
+    margin-top: 50px;
+    font-size: 18px;
+    text-align: center;
+      background-color: #4e342e; /* Coffee-brown color */
+    color: #ffffff;
+    padding: 10px 20px;
+    border-bottom: 2px solid #D28140;
+}

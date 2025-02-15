@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+   <h:head>
+        <title>Cart Page</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+ <h:body style="background-color: #facfa7">
+        <f:view>
+            <h:form>
+                <h:commandButton value="Back" action="products" styleClass="btnd"/>
+            </h:form>
+
+            <center>
+                <h:form>
+                    <h1 style="font-size: 50px; color:#1569C7"><h:outputText value="Cart Items"/></h1>
+                    <h:dataTable value="#{cartBean.displayView()}" var="item" styleClass="table">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="productId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.productId}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Quantity"/>
+                            </f:facet>
+                            <h:outputText value="#{item.quantity}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Price"/>
+                            </f:facet>
+                            <h:outputText value="#{item.price}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="--"/>
+                            </f:facet>
+                            <h:commandButton value="Cancel" action="#{cartBean.delete(item)}"  styleClass="cbtn"/>
+                        </h:column>
+                    </h:dataTable>
+                    
+                    <h3>
+                        <h:outputText value="Total Price:" style="font-size:28px; color:#8BA6E9"/>
+                        <h:outputText value="#{cartBean.displaySum()} OMR" style="font-size:28px; color:#1569C7" />
+                    </h3>
+                </h:form>
+
+                <h:form>
+                    <br/><br/>
+                    <h:outputText value="Payment Type:" styleClass="hs"/><br/>
+                    <h:selectOneRadio style="font-size:28px; color:#1569C7; font-weight: bold;">
+                        <f:selectItem itemValue="1" itemLabel="Cash" />
+                        <f:selectItem itemValue="2" itemLabel="Card" />
+                    </h:selectOneRadio>
+                    
+                    <h:commandButton value="Confirm" action="pay" styleClass="btnd"/>
+                </h:form>
+            </center>
+        </f:view>
+    </h:body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+     <title>Admin Page</title>
+           <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+     <h:body style="background-color: #facfa7">
+      <h:form>
+            <div class="logo">
+            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
+              <h1 class="h1">The secret of coffee starts here</h1>
+        </div>
+    <h:commandButton value="Back" action="admin" styleClass="btnd"/>
+     <h:commandButton value="Logout" action="#{adminBean.adminlogout()}" styleClass="btnd"/>
+    </h:form>    
+      <center>
+          <f:view>
+              <h:form>
+                  <h1><h:outputText value="Create/Update new products"/></h1>
+                <h:panelGrid columns="2" >
+                      <h:outputLabel value="ProductId:" for="productId" />
+                      <h:inputText id="productId" value="#{prodBean.selectedProduct.productId}" title="ProductId" required="true" requiredMessage="The ProductId field is required."/>
+                      <h:outputLabel value="Name:" for="name" />
+                      <h:inputText id="name" value="#{prodBean.selectedProduct.name}" title="Name" required="true" requiredMessage="The Name field is required."/>
+                      <h:outputLabel value="Price:" for="price" />
+                      <h:inputText id="price" value="#{prodBean.selectedProduct.price}" title="Price" required="true" requiredMessage="The Price field is required."/>
+                      <h:outputLabel value="Description:" for="description" />
+                      <h:inputTextarea rows="4" cols="30" id="description" value="#{prodBean.selectedProduct.description}" title="Description" />
+                      <h:outputLabel value="Stock:" for="stock" />
+                      <h:inputText id="stock" value="#{prodBean.selectedProduct.stock}" title="Stock" required="true" requiredMessage="The Stock field is required."/>
+                      <h:outputLabel value="Category:" for="category" />
+                      <h:inputText id="category" value="#{prodBean.selectedProduct.category}" title="Category" />
+                  </h:panelGrid>
+                   <h:commandButton value="Insert" action="#{prodBean.insert()}" onclick="return alert('Inserted Successfully')" styleClass="btnd"/>
+                   <h:commandButton value="Update" action="#{prodBean.saveUpdate()}" onclick="return alert('Updated Successfully');" styleClass="btnd" />
+            
+              </h:form>
+          </f:view>
+
+
+   </center>  
+    </h:body>
+</html>
+

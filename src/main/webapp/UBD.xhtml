@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+            <title>Admin Page</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+  <h:body style="background-color: #facfa7">
+          <f:view>
+       <h:form>
+             <div class="logo">
+            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
+              <h1 class="h1">The secret of coffee starts here</h1>
+        </div>
+    <h:commandButton value="Back" action="admin" styleClass="btnd"/>
+     <h:commandButton value="Logout" action="#{adminBean.adminlogout()}" styleClass="btnd"/>
+    </h:form>
+            <center>
+           
+                <h:form>
+                    <h1><h:outputText value="List"/></h1>
+                    <h:dataTable value="#{prodBean.findAll()}" var="item">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="ProductId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.productId}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Name"/>
+                            </f:facet>
+                            <h:outputText value="#{item.name}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Price"/>
+                            </f:facet>
+                            <h:outputText value="#{item.price}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Description"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Stock"/>
+                            </f:facet>
+                            <h:outputText value="#{item.stock}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Category"/>
+                            </f:facet>
+                            <h:outputText value="#{item.category}"/>
+                        </h:column>
+                           <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="Update"/>
+                        </f:facet>
+                               <h:commandLink value="Update" action="#{prodBean.update(item)}"/>
+                    </h:column> 
+                    <h:column>
+                        <f:facet name="header">
+                            <h:outputText value="Delete"/>
+                        </f:facet>
+                           <h:commandLink value="Delete" action="#{prodBean.delete(item)}" onclick="return alert('Deleted Successfully')"/>
+                    </h:column>  
+                    </h:dataTable>
+                </h:form>
+
+      </center>
+        </f:view>
+    </h:body>
+</html>
+

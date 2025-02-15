@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+     <title>Facelet Title</title>
+         <h:outputStylesheet library="css" name="styles.css" />
+    </h:head>
+     <h:body style="background-color: #facfa7">
+         <center>
+                <h:form>
+                         <div class="logo">
+            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
+              <h1 class="h1">The secret of coffee starts here</h1>
+        </div>
+             <h1><h:outputText value=" Admin Login Page"/></h1>
+            <h:panelGrid columns="2" >
+                     <h:outputLabel value="Admin Email:" for="email" styleClass="lable" />
+                     <h:inputText id="demail" styleClass="inp" value="#{adminBean.ademail}" title="Email" required="true" requiredMessage="The Email field is required."/>
+                    <h:outputLabel value="Password:" for="password" styleClass="lable" />
+                    <h:inputSecret id="pass" styleClass="inp" value="#{adminBean.adpassword}" title="Password" required="true" requiredMessage="The Password field is required."/>
+            </h:panelGrid>
+             <br/>
+             <h:commandButton id="btn" value="login" action="#{adminBean.adminlogin()}" styleClass="btn"/>
+                <br/>
+                <h:outputText value="#{adminBean.msg}" style="color:red;font-size:20px; font-weight:bold; "/>
+        </h:form>
+</center>
+    </h:body>
+</html>
+
+

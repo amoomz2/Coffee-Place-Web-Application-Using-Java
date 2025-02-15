@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="jakarta.faces.facelets">
+    <h:head>
+        <title>Coffee Place</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+    <h:body class="p">
+        <h:form>
+          
+        <div class="logo">
+            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
+              <h1 class="h1">The secret of coffee starts here</h1>
+        </div>
+
+       <div class="menu-bar">
+    <div class="menu-left">
+        <h:commandButton value="Login" action="login" styleClass="top-button"/>
+           <h:commandButton value="Admin Login" action="loginAdmin" styleClass="top-button"/>
+    </div>
+    <ul class="menu">
+        <li><h:link value="Home" /></li>
+        <li><h:link value="Coffee bean" /></li>
+        <li><h:link value=" Tool" /></li>
+        <li><h:link value="report" /></li>
+        <li><h:link value="Contact Us" /></li>
+         <li><h:link value="test" /></li>
+    </ul>
+       <div class="menu-right">
+        <h:outputText value="Best Seller:" styleClass="best-seller-label"/>
+        <h:inputText  styleClass="search-box" />
+        <h:commandButton value="Search"  styleClass="search-button"/>
+    </div>
+</div>
+    <div class="slides">
+        <h:graphicImage library="images" name="p1.png" styleClass="slider-image" alt="Image 1"/>
+        
+    </div>
+
+        <div class="products">
+            <h:graphicImage library="images" name="1.png" styleClass="img"/>
+            <h:graphicImage library="images" name="2.png" styleClass="img"/>
+            <h:graphicImage library="images" name="3.png" styleClass="img"/>
+            <h:graphicImage library="images" name="4.png" styleClass="img"/>
+             <br></br>
+        </div>
+
+         <div class="footer">
+            <ui:include src="./resources/includes/footer.xhtml"/>
+ </div>
+        </h:form>
+    </h:body>
+</html>

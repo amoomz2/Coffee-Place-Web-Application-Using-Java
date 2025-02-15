@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+        <title>Pay Page</title>
+           <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+   <h:body style="background-color: #facfa7">
+        <h:form>
+              <div class="logo">
+            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
+              <h1 class="h1">The secret of coffee starts here</h1>
+        </div>
+            <h:commandButton value="Logout" action="#{custBean.logout()}" styleClass="btnd"/>
+           
+        </h:form>
+        <center>
+                <h:form styleClass="h">
+            <h1>Thank you for choosing Our store</h1>
+            <h2>We will contact you latter..</h2>
+           
+        </h:form>
+             </center>
+    </h:body>
+</html>
+
