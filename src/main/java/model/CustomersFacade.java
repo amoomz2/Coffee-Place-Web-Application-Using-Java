@@ -8,6 +8,7 @@ import entities.Customers;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import java.util.List;
 
 /**
  *
@@ -27,5 +28,10 @@ public class CustomersFacade extends AbstractFacade<Customers> implements Custom
     public CustomersFacade() {
         super(Customers.class);
     }
-    
+
+    @Override
+    public List<Customers> findByEmail(String email) {
+        return em.createQuery("SELECT x FROM Customers x WHERE LOWER(x.email) = LOWER(:email)", Customers.class)
+                .setParameter("email", email.trim()).getResultList();
+    }
 }

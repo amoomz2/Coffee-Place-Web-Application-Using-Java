@@ -26,8 +26,8 @@
                         <h:outputText value="#{cartBean.count}" styleClass="n" rendered="#{cartBean.count gt 0}"/>
                     </h:panelGroup>
                 </h:link>
-                <h:link outcome="login" value="Log in" rendered="#{empty custBean.email}"/>
-                <h:form id="session" rendered="#{not empty custBean.email}">
+                <h:link outcome="login" value="Log in" rendered="#{not custBean.loggedIn}"/>
+                <h:form id="session" rendered="#{custBean.loggedIn}">
                     <h:commandLink value="Log out" action="#{custBean.logout()}"/>
                 </h:form>
             </nav>

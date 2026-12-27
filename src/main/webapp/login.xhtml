@@ -23,7 +23,7 @@
                     <h:inputSecret id="password" value="#{custBean.password}" p:autocomplete="current-password" required="true" requiredMessage="Enter your password."/>
                     <h:message for="password" styleClass="field-error"/>
                 </div>
-                <h:commandButton value="Log in" action="products?faces-redirect=true" styleClass="btn wide"/>
+                <h:commandButton value="Log in" action="#{custBean.login()}" styleClass="btn wide"/>
             </h:form>
             <p>New here? <h:link outcome="register" value="Create an account"/></p>
         </div>

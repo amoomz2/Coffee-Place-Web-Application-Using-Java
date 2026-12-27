@@ -28,5 +28,7 @@ public interface AdminFacadeLocal {
     List<Admin> findRange(int[] range);
 
     int count();
+
+    List<Admin> findByEmail(String email);
     
 }
