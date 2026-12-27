@@ -60,16 +60,17 @@ public class adminBean implements Serializable {
 public String adminlogin()
  {
      if(this.ademail.equals("admin@example.com")&& this.adpassword.equals("password123")){
-         return "admin";
+         this.msg=null;
+         return "admin?faces-redirect=true";
      }
-     else {this.msg="Invalid Account";
-             return "adminLogin";
+     else {this.msg="Email or password is incorrect.";
+             return "loginAdmin";
           }
  } 
 public String adminlogout(){
     this.ademail=null;
     this.adpassword=null;
-    return "index";
+    return "index?faces-redirect=true";
 }      
 }
 

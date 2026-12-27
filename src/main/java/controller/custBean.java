@@ -65,13 +65,15 @@ public class custBean implements Serializable {
   public String insert()
   {
       this.customersFacade.create(customer);
-      return "products";
+      this.email=customer.getEmail();
+      this.customer=new Customers();
+      return "products?faces-redirect=true";
   }
  
 public String login(){
   if(email.equals("omaima@gmail.com")&& password.equals("password123"))
   {
-      return "products";
+      return "products?faces-redirect=true";
   }
   else{
       this.msg="Account's Invalid!";
@@ -82,7 +84,7 @@ public String login(){
 public String logout(){
     this.email=null;
     this.password=null;
-    return "index";
+    return "index?faces-redirect=true";
 }
 
 }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough">
+    <!-- params: items (List of Products), actions (boolean) -->
+    <div class="scroll" tabindex="0" role="region" aria-label="#{label}">
+        <h:dataTable value="#{items}" var="item" styleClass="table" columnClasses="num,name,desc,,num,num,row-actions" rendered="#{not empty items}">
+            <h:column><f:facet name="header">ID</f:facet>#{item.productId}</h:column>
+            <h:column><f:facet name="header">Name</f:facet>#{item.name}</h:column>
+            <h:column><f:facet name="header">Description</f:facet>#{item.description}</h:column>
+            <h:column><f:facet name="header">Category</f:facet>#{item.category}</h:column>
+            <h:column headerClass="num"><f:facet name="header">Price (OMR)</f:facet>
+                <h:outputText value="#{item.price}"><f:convertNumber minFractionDigits="3" maxFractionDigits="3"/></h:outputText>
+            </h:column>
+            <h:column headerClass="num"><f:facet name="header">Stock</f:facet>
+                <h:outputText value="#{item.stock}" styleClass="#{item.stock eq 0 ? 'out' : item.stock le 5 ? 'low' : ''}"/>
+            </h:column>
+            <h:column rendered="#{actions}"><f:facet name="header"><span class="sr">Actions</span></f:facet>
+                <h:commandLink value="Edit" action="#{prodBean.update(item)}" p:aria-label="Edit #{item.name}"/>
+                <h:commandLink value="Delete" action="#{prodBean.delete(item)}" styleClass="danger" p:aria-label="Delete #{item.name}"
+                               p:data-name="#{item.name}" onclick="return confirm('Delete ' + this.dataset.name + '? This cannot be undone.')"/>
+            </h:column>
+        </h:dataTable>
+    </div>
+</ui:composition>

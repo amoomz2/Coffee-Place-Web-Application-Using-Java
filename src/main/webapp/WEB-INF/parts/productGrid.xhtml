@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough">
+    <!-- param: items (List of Products) -->
+    <h:form id="shelf">
+        <ul class="shelf">
+            <ui:repeat value="#{items}" var="item">
+                <li class="product" data-find="#{item.name} #{item.description} #{item.category}">
+                    <h:graphicImage library="images" name="#{prodBean.imageFor(item.productId)}" alt="" p:loading="lazy"/>
+                    <h3>#{item.name}</h3>
+                    <p class="notes">#{item.description}</p>
+                    <div class="buy">
+                        <span class="price"><h:outputText value="#{item.price}"><f:convertNumber minFractionDigits="3" maxFractionDigits="3"/></h:outputText> OMR</span>
+                        <h:commandButton value="Add to cart" action="#{cartBean.insert(item)}" styleClass="btn small"
+                                         rendered="#{item.stock gt 0}" p:aria-label="Add #{item.name} to cart">
+                            <f:ajax render="state :cartCount :toast"/>
+                        </h:commandButton>
+                        <h:outputText value="Sold out" styleClass="soldout" rendered="#{item.stock le 0}"/>
+                    </div>
+                    <h:panelGroup id="state" layout="block" styleClass="state">
+                        <h:outputText value="#{cartBean.quantityOf(item)} in your cart" styleClass="incart" rendered="#{cartBean.quantityOf(item) gt 0}"/>
+                        <h:outputText value="Only #{item.stock} left" rendered="#{cartBean.quantityOf(item) eq 0 and item.stock gt 0 and item.stock le 5}"/>
+                    </h:panelGroup>
+                </li>
+            </ui:repeat>
+        </ul>
+    </h:form>
+</ui:composition>

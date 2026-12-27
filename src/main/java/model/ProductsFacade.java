@@ -32,7 +32,7 @@ public  class ProductsFacade extends AbstractFacade<Products> implements Product
 
     @Override
     public List<Products> findProductsByCategory(String category) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return findProductsByCagtagory(category);
     }
 
     @Override
