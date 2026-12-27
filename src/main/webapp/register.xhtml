@@ -1,46 +1,43 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core">
-    <h:head>
-            <title>Register Page</title>
-                 <h:outputStylesheet library="css" name="styles.css"/>
-    </h:head>
-   <h:body style="background-color: #facfa7">
-        <f:view>
-           <center>
-            <h:form>
-                  <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
-        </div>
-                <h1><h:outputText value="Registration"/></h1>
-                <h:panelGrid columns="2">
-                    <h:outputLabel value="Name:" for="name" />
-                    <h:inputText id="name" styleClass="inp" value="#{custBean.customer.name}" title="name" required="true" requiredMessage="The name field is required." validatorMessage="Invalid Name 'only alphabets'">
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/site.xhtml">
+    <ui:define name="title">Create an account</ui:define>
+    <ui:define name="content">
+        <div class="auth">
+            <div class="auth-lace" aria-hidden="true"><span><h:graphicImage library="images" name="logo-or.svg" alt=""/></span></div>
+        <div class="page narrow">
+            <h1>Create an account</h1>
+            <h:form id="register" styleClass="fields" p:novalidate="novalidate">
+                <div class="field">
+                    <h:outputLabel value="Name" for="name"/>
+                    <h:inputText id="name" value="#{custBean.customer.name}" p:autocomplete="name" required="true" requiredMessage="Enter your name." validatorMessage="Use English letters and spaces only.">
                         <f:validateRegex pattern="^[a-zA-Z ]*$"/>
                     </h:inputText>
-                    
-                    <h:outputLabel value="Email:" for="email" />
-                    <h:inputText id="email" styleClass="inp" value="#{custBean.customer.email}" title="Email" required="true" requiredMessage="The Email field is required." validatorMessage="Invalid email format">
-                        <f:validateRegex pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
-                   </h:inputText>
-                    <h:outputLabel value="Password:" for="password" />
-                    <h:inputSecret id="password" styleClass="inp" value="#{custBean.customer.password}" title="Password" required="true" requiredMessage="The Password field is required." validatorMessage="Password less than 6 and not more than 15">
+                    <h:message for="name" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel value="Email" for="email"/>
+                    <h:inputText id="email" value="#{custBean.customer.email}" p:type="email" p:autocomplete="email" required="true" requiredMessage="Enter your email." validatorMessage="Enter an email like name@example.com.">
+                        <f:validateRegex pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                    </h:inputText>
+                    <h:message for="email" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel value="Password" for="password"/>
+                    <h:inputSecret id="password" value="#{custBean.customer.password}" p:autocomplete="new-password" p:inputmode="numeric" p:aria-describedby="pw-hint" required="true" requiredMessage="Choose a password." validatorMessage="Use 6 to 15 digits, numbers only.">
                         <f:validateRegex pattern="^[0-9]{6,15}$"/>
-                </h:inputSecret>
-                </h:panelGrid>
-                                 <br/>
-                                 <h:commandButton value="Submit" action="#{custBean.insert()}" styleClass="btn" />
+                    </h:inputSecret>
+                    <small id="pw-hint">6 to 15 digits, numbers only</small>
+                    <h:message for="password" styleClass="field-error"/>
+                </div>
+                <h:commandButton value="Create account" action="#{custBean.insert()}" styleClass="btn wide"/>
             </h:form>
-             <h:form>
-<br/>
-                Already a member?
-                <h:commandLink value="Login" action="login"/>
-                </h:form> 
- </center>   
-        </f:view>
-
-    </h:body>
-</html>
+            <p>Already have an account? <h:link outcome="login" value="Log in"/></p>
+        </div>
+        </div>
+    </ui:define>
+</ui:composition>

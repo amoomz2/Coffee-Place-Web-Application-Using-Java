@@ -1,161 +1,29 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core">
-    <h:head>
-        <title>Facelet Title</title>
-         <h:outputStylesheet library="css" name="styles.css"/>
-    </h:head>
-     <h:body style="background-color: #facfa7">
-      <h:form>
-            <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
-        </div>
-    <h:commandButton value="Back" action="admin" styleClass="btnd"/>
-    <h:commandButton value="Logout" action="#{adminBean.adminlogout()}" styleClass="btnd"/>
-    </h:form>
-         <center>
-        
-             <f:view>
-
-
-                 <h:form>
-                     <h1><h:outputText value="Products Stock more than 15"  styleClass="head"/></h1>
-                     <h:dataTable value="#{prodBean.displayQunM15()}" var="item">
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="ProductId"/>
-                             </f:facet>
-                             <h:outputText value="#{item.productId}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Name"/>
-                             </f:facet>
-                             <h:outputText value="#{item.name}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Price"/>
-                             </f:facet>
-                             <h:outputText value="#{item.price}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Description"/>
-                             </f:facet>
-                             <h:outputText value="#{item.description}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Stock"/>
-                             </f:facet>
-                             <h:outputText value="#{item.stock}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Category"/>
-                             </f:facet>
-                             <h:outputText value="#{item.category}"/>
-                         </h:column>
-                     </h:dataTable>
-                 </h:form>
-             </f:view>
-
-             <f:view>
-
-
-                 <h:form>
-                     <h1><h:outputText value="Products  less than 5" styleClass="head"/></h1>
-                     <h:dataTable value="#{prodBean.displayQunL5()}" var="item">
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="ProductId"/>
-                             </f:facet>
-                             <h:outputText value="#{item.productId}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Name"/>
-                             </f:facet>
-                             <h:outputText value="#{item.name}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Price"/>
-                             </f:facet>
-                             <h:outputText value="#{item.price}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Description"/>
-                             </f:facet>
-                             <h:outputText value="#{item.description}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Stock"/>
-                             </f:facet>
-                             <h:outputText value="#{item.stock}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Category"/>
-                             </f:facet>
-                             <h:outputText value="#{item.category}"/>
-                         </h:column>
-                     </h:dataTable>
-                 </h:form>
-             </f:view>
-             <f:view>
-
-
-                 <h:form>
-                     <h1><h:outputText value="Products..run out of stock" styleClass="head"/></h1>
-                     <h:dataTable value="#{prodBean.displayQunE0()}" var="item" border="2">
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="ProductId"/>
-                             </f:facet>
-                             <h:outputText value="#{item.productId}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Name"/>
-                             </f:facet>
-                             <h:outputText value="#{item.name}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Price"/>
-                             </f:facet>
-                             <h:outputText value="#{item.price}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Description"/>
-                             </f:facet>
-                             <h:outputText value="#{item.description}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Stock"/>
-                             </f:facet>
-                             <h:outputText value="#{item.stock}"/>
-                         </h:column>
-                         <h:column>
-                             <f:facet name="header">
-                                 <h:outputText value="Category"/>
-                             </f:facet>
-                             <h:outputText value="#{item.category}"/>
-                         </h:column>
-                     </h:dataTable>
-                 </h:form>
-             </f:view>
-
-</center>
-    </h:body>
-    
-</html>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/admin.xhtml">
+    <ui:define name="title">Stock</ui:define>
+    <ui:define name="content">
+        <h1>Stock</h1>
+        <h:form id="stock">
+            <section id="out" class="group">
+                <h2>Out of stock</h2>
+                <ui:fragment rendered="#{empty prodBean.displayQunE0()}"><p class="quiet">Nothing is out of stock.</p></ui:fragment>
+                <ui:include src="/WEB-INF/parts/productTable.xhtml"><ui:param name="items" value="#{prodBean.displayQunE0()}"/><ui:param name="actions" value="#{false}"/><ui:param name="label" value="Out of stock"/></ui:include>
+            </section>
+            <section id="low" class="group">
+                <h2>Running low, 5 or fewer left</h2>
+                <ui:fragment rendered="#{empty prodBean.displayQunL5()}"><p class="quiet">Nothing is running low.</p></ui:fragment>
+                <ui:include src="/WEB-INF/parts/productTable.xhtml"><ui:param name="items" value="#{prodBean.displayQunL5()}"/><ui:param name="actions" value="#{false}"/><ui:param name="label" value="Running low"/></ui:include>
+            </section>
+            <section id="plenty" class="group">
+                <h2>Well stocked, 15 or more</h2>
+                <ui:fragment rendered="#{empty prodBean.displayQunM15()}"><p class="quiet">No product has 15 or more in stock.</p></ui:fragment>
+                <ui:include src="/WEB-INF/parts/productTable.xhtml"><ui:param name="items" value="#{prodBean.displayQunM15()}"/><ui:param name="actions" value="#{false}"/><ui:param name="label" value="Well stocked"/></ui:include>
+            </section>
+        </h:form>
+    </ui:define>
+</ui:composition>

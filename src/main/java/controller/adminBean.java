@@ -4,9 +4,12 @@
  */
 package controller;
 
+import entities.Admin;
 import jakarta.ejb.EJB;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.servlet.http.HttpServletRequest;
 import java.io.Serializable;
 import model.AdminFacadeLocal;
 
@@ -26,6 +29,7 @@ public class adminBean implements Serializable {
     private String ademail;
     private String adpassword;
     private String msg;
+    private boolean loggedIn;
 
     public String getAdemail() {
         return ademail;
@@ -57,19 +61,34 @@ public class adminBean implements Serializable {
 
     public adminBean() {
     }
-public String adminlogin()
- {
-     if(this.ademail.equals("admin@example.com")&& this.adpassword.equals("password123")){
-         return "admin";
-     }
-     else {this.msg="Invalid Account";
-             return "adminLogin";
-          }
- } 
-public String adminlogout(){
-    this.ademail=null;
-    this.adpassword=null;
-    return "index";
-}      
-}
 
+    /** Checks the admin table. */
+    public String adminlogin() {
+        for (Admin admin : AdminFacade.findByEmail(ademail)) {
+            if (Passwords.matches(adpassword, admin.getAdpassword())) {
+                if (Passwords.needsHash(admin.getAdpassword())) {
+                    admin.setAdpassword(Passwords.hash(adpassword));
+                    AdminFacade.edit(admin);
+                }
+                // A new session id, so one seen before log in is no use afterwards.
+                ((HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest()).changeSessionId();
+                loggedIn = true;
+                adpassword = null;
+                msg = null;
+                return "admin?faces-redirect=true";
+            }
+        }
+        adpassword = null;
+        msg = "Email or password is incorrect.";
+        return null;
+    }
+
+    public String adminlogout() {
+        FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
+        return "index?faces-redirect=true";
+    }
+
+    public boolean isLoggedIn() {
+        return loggedIn;
+    }
+}

@@ -1,47 +1,54 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core">
-    <h:head>
-     <title>Admin Page</title>
-           <h:outputStylesheet library="css" name="styles.css"/>
-    </h:head>
-     <h:body style="background-color: #facfa7">
-      <h:form>
-            <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/admin.xhtml">
+    <ui:param name="editing" value="#{not empty prodBean.selectedProduct.productId}"/>
+    <ui:define name="title">#{editing ? 'Edit product' : 'Add product'}</ui:define>
+    <ui:define name="content">
+        <div class="narrow">
+            <h1>#{editing ? 'Edit product' : 'Add product'}</h1>
+            <h:form id="product" styleClass="fields" p:novalidate="novalidate">
+                <div class="field">
+                    <h:outputLabel value="Name" for="name"/>
+                    <h:inputText id="name" value="#{prodBean.selectedProduct.name}" required="true" requiredMessage="Enter a product name."/>
+                    <h:message for="name" styleClass="field-error"/>
+                </div>
+                <div class="pair">
+                    <div class="field">
+                        <h:outputLabel value="Price (OMR)" for="price"/>
+                        <h:inputText id="price" value="#{prodBean.selectedProduct.price}" p:inputmode="decimal" required="true" requiredMessage="Enter a price." converterMessage="Enter the price as a number, like 4.500." validatorMessage="The price can’t be negative.">
+                            <f:validateDoubleRange minimum="0"/>
+                        </h:inputText>
+                        <h:message for="price" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel value="Stock" for="stock"/>
+                        <h:inputText id="stock" value="#{prodBean.selectedProduct.stock}" p:inputmode="numeric" required="true" requiredMessage="Enter how many are in stock." converterMessage="Enter the stock as a whole number." validatorMessage="Stock can’t be negative.">
+                            <f:validateLongRange minimum="0"/>
+                        </h:inputText>
+                        <h:message for="stock" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="field">
+                    <h:outputLabel value="Category" for="category"/>
+                    <h:inputText id="category" value="#{prodBean.selectedProduct.category}" p:list="categories"/>
+                    <datalist id="categories"><ui:repeat value="#{prodBean.categoryNames}" var="c"><option value="#{c}"></option></ui:repeat></datalist>
+                    <h:message for="category" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel value="Description" for="description"/>
+                    <h:inputTextarea id="description" rows="4" value="#{prodBean.selectedProduct.description}"/>
+                    <small>For coffee, list the flavour notes. Shoppers see this under the name.</small>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Add product" action="#{prodBean.insert()}" styleClass="btn" rendered="#{not editing}"/>
+                    <h:commandButton value="Save changes" action="#{prodBean.saveUpdate()}" styleClass="btn" rendered="#{editing}"/>
+                    <h:link outcome="UBD" value="Cancel"/>
+                </div>
+            </h:form>
         </div>
-    <h:commandButton value="Back" action="admin" styleClass="btnd"/>
-     <h:commandButton value="Logout" action="#{adminBean.adminlogout()}" styleClass="btnd"/>
-    </h:form>    
-      <center>
-          <f:view>
-              <h:form>
-                  <h1><h:outputText value="Create/Update new products"/></h1>
-                <h:panelGrid columns="2" >
-                      <h:outputLabel value="ProductId:" for="productId" />
-                      <h:inputText id="productId" value="#{prodBean.selectedProduct.productId}" title="ProductId" required="true" requiredMessage="The ProductId field is required."/>
-                      <h:outputLabel value="Name:" for="name" />
-                      <h:inputText id="name" value="#{prodBean.selectedProduct.name}" title="Name" required="true" requiredMessage="The Name field is required."/>
-                      <h:outputLabel value="Price:" for="price" />
-                      <h:inputText id="price" value="#{prodBean.selectedProduct.price}" title="Price" required="true" requiredMessage="The Price field is required."/>
-                      <h:outputLabel value="Description:" for="description" />
-                      <h:inputTextarea rows="4" cols="30" id="description" value="#{prodBean.selectedProduct.description}" title="Description" />
-                      <h:outputLabel value="Stock:" for="stock" />
-                      <h:inputText id="stock" value="#{prodBean.selectedProduct.stock}" title="Stock" required="true" requiredMessage="The Stock field is required."/>
-                      <h:outputLabel value="Category:" for="category" />
-                      <h:inputText id="category" value="#{prodBean.selectedProduct.category}" title="Category" />
-                  </h:panelGrid>
-                   <h:commandButton value="Insert" action="#{prodBean.insert()}" onclick="return alert('Inserted Successfully')" styleClass="btnd"/>
-                   <h:commandButton value="Update" action="#{prodBean.saveUpdate()}" onclick="return alert('Updated Successfully');" styleClass="btnd" />
-            
-              </h:form>
-          </f:view>
-
-
-   </center>  
-    </h:body>
-</html>
-
+    </ui:define>
+</ui:composition>

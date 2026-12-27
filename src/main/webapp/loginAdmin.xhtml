@@ -1,32 +1,31 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-    <h:head>
-     <title>Facelet Title</title>
-         <h:outputStylesheet library="css" name="styles.css" />
-    </h:head>
-     <h:body style="background-color: #facfa7">
-         <center>
-                <h:form>
-                         <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/site.xhtml">
+    <ui:define name="title">Staff log in</ui:define>
+    <ui:define name="content">
+        <div class="auth">
+            <div class="auth-lace" aria-hidden="true"><span><h:graphicImage library="images" name="logo-or.svg" alt=""/></span></div>
+        <div class="page narrow">
+            <h1>Staff log in</h1>
+            <h:form id="login" styleClass="fields" p:novalidate="novalidate">
+                <h:outputText value="#{adminBean.msg}" styleClass="form-error" rendered="#{not empty adminBean.msg}" p:role="alert"/>
+                <div class="field">
+                    <h:outputLabel value="Admin email" for="email"/>
+                    <h:inputText id="email" value="#{adminBean.ademail}" p:type="email" p:autocomplete="username" required="true" requiredMessage="Enter your admin email."/>
+                    <h:message for="email" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel value="Password" for="password"/>
+                    <h:inputSecret id="password" value="#{adminBean.adpassword}" p:autocomplete="current-password" required="true" requiredMessage="Enter your password."/>
+                    <h:message for="password" styleClass="field-error"/>
+                </div>
+                <h:commandButton value="Log in" action="#{adminBean.adminlogin()}" styleClass="btn wide"/>
+            </h:form>
         </div>
-             <h1><h:outputText value=" Admin Login Page"/></h1>
-            <h:panelGrid columns="2" >
-                     <h:outputLabel value="Admin Email:" for="email" styleClass="lable" />
-                     <h:inputText id="demail" styleClass="inp" value="#{adminBean.ademail}" title="Email" required="true" requiredMessage="The Email field is required."/>
-                    <h:outputLabel value="Password:" for="password" styleClass="lable" />
-                    <h:inputSecret id="pass" styleClass="inp" value="#{adminBean.adpassword}" title="Password" required="true" requiredMessage="The Password field is required."/>
-            </h:panelGrid>
-             <br/>
-             <h:commandButton id="btn" value="login" action="#{adminBean.adminlogin()}" styleClass="btn"/>
-                <br/>
-                <h:outputText value="#{adminBean.msg}" style="color:red;font-size:20px; font-weight:bold; "/>
-        </h:form>
-</center>
-    </h:body>
-</html>
-
-
+        </div>
+    </ui:define>
+</ui:composition>

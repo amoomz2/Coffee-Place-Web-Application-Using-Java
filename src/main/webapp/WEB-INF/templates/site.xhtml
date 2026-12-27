@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="jakarta.faces.passthrough">
+<f:view locale="en">
+    <h:head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title><ui:insert name="title">Coffee</ui:insert> | OR Coffee Roasters</title>
+        <link rel="icon" href="#{resource['images:logo-or.svg']}"/>
+        <h:outputStylesheet library="css" name="styles.css"/>
+        <h:outputScript library="js" name="shop.js" target="body"/>
+    </h:head>
+    <h:body styleClass="#{pageClass}">
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="bar">
+            <h:link outcome="index" styleClass="brand">
+                <h:graphicImage library="images" name="logo-or.svg" alt="OR Coffee Roasters, home"/>
+            </h:link>
+            <nav aria-label="Main">
+                <h:link outcome="products" value="Shop"/>
+                <h:link outcome="cart" styleClass="cart-link">Cart
+                    <h:panelGroup id="cartCount" styleClass="count" p:aria-live="polite">
+                        <h:outputText value="#{cartBean.count}" styleClass="n" rendered="#{cartBean.count gt 0}"/>
+                    </h:panelGroup>
+                </h:link>
+                <h:link outcome="login" value="Log in" rendered="#{not custBean.loggedIn}"/>
+                <h:form id="session" rendered="#{custBean.loggedIn}">
+                    <h:commandLink value="Log out" action="#{custBean.logout()}"/>
+                </h:form>
+            </nav>
+        </header>
+        <div class="lace-band" aria-hidden="true"></div>
+        <main id="main"><ui:insert name="content"/></main>
+        <h:panelGroup id="toast" layout="block" p:role="status">
+            <h:messages globalOnly="true" styleClass="toast" infoClass="info" errorClass="error" warnClass="error"/>
+        </h:panelGroup>
+        <div class="lace-band" aria-hidden="true"></div>
+        <footer class="foot">
+            <h:graphicImage library="images" name="logo-or-cream.svg" alt=""/>
+            <p class="wordmark">OR Coffee Roasters</p>
+            <p>Omaima Rashid Alhinai, 26s18112</p>
+            <h:link outcome="loginAdmin" value="Staff log in"/>
+        </footer>
+    </h:body>
+</f:view>
+</html>

@@ -8,6 +8,7 @@ import entities.Admin;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import java.util.List;
 
 /**
  *
@@ -27,5 +28,10 @@ public class AdminFacade extends AbstractFacade<Admin> implements AdminFacadeLoc
     public AdminFacade() {
         super(Admin.class);
     }
-    
+
+    @Override
+    public List<Admin> findByEmail(String email) {
+        return em.createQuery("SELECT x FROM Admin x WHERE LOWER(x.ademail) = LOWER(:email)", Admin.class)
+                .setParameter("email", email.trim()).getResultList();
+    }
 }

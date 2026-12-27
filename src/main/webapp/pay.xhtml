@@ -1,27 +1,27 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-    <h:head>
-        <title>Pay Page</title>
-           <h:outputStylesheet library="css" name="styles.css"/>
-    </h:head>
-   <h:body style="background-color: #facfa7">
-        <h:form>
-              <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/site.xhtml">
+    <ui:define name="title">Order confirmed</ui:define>
+    <ui:define name="content">
+        <div class="page narrow done">
+            <h:panelGroup layout="block" rendered="#{not empty cartBean.confirmedTotal}">
+                <div class="thanks"><div class="plaque">
+                    <h:graphicImage library="images" name="logo-or.svg" alt=""/>
+                    <h1>Thank you for your order</h1>
+                    <p>Total <strong><h:outputText value="#{cartBean.confirmedTotal}"><f:convertNumber minFractionDigits="3" maxFractionDigits="3"/></h:outputText> OMR</strong>,
+                        paying by #{cartBean.paymentType eq '2' ? 'card' : 'cash'}</p>
+                </div></div>
+                <p>We will contact you soon about your order.</p>
+            </h:panelGroup>
+            <h:panelGroup layout="block" rendered="#{empty cartBean.confirmedTotal}">
+                <h1>No order yet</h1>
+                <p>Confirm an order from your cart and it will show here.</p>
+            </h:panelGroup>
+            <h:link outcome="products" value="Back to the shop" styleClass="btn"/>
         </div>
-            <h:commandButton value="Logout" action="#{custBean.logout()}" styleClass="btnd"/>
-           
-        </h:form>
-        <center>
-                <h:form styleClass="h">
-            <h1>Thank you for choosing Our store</h1>
-            <h2>We will contact you latter..</h2>
-           
-        </h:form>
-             </center>
-    </h:body>
-</html>
-
+    </ui:define>
+</ui:composition>

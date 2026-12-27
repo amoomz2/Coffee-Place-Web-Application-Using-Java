@@ -1,101 +1,32 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:ui="jakarta.faces.facelets">
-    <f:view>
-        <h:head>
-            <title>Products Page</title>
-            <h:outputStylesheet library="css" name="styles.css"/>
-        </h:head>
-         <h:body style="background-color: #facfa7">
-            <h:form>
-                  <div class="logo">
-            <h:graphicImage library="images" name="logo.png" styleClass="logo-img"/> 
-              <h1 class="h1">The secret of coffee starts here</h1>
-        </div>
-                <!-- Logout Button -->
-                <h:commandButton value="Logout" action="#{custBean.logout}" styleClass="btnd"/>
-              <h:commandButton image="images/cartb2.png" action="cart" styleClass="imgc"/>
-
-                <center>
-                    <h1 style="font-size: 50px; color:#1569C7;">Products Page</h1>
-                </center>
-            </h:form>  
-
-            <center>
-                <h:form id="select">
-                      <h:outputLabel value="Choose Category "/>
-                <h:selectOneMenu value="#{prodBean.category}">
-                    <f:selectItems value="#{prodBean.findCategory()}"/>
-                    <f:ajax render=":select :display"/>
-                </h:selectOneMenu> 
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="jakarta.faces.passthrough"
+                template="/WEB-INF/templates/site.xhtml">
+    <ui:define name="title">Shop</ui:define>
+    <ui:define name="content">
+        <div class="page">
+            <h1>Shop</h1>
+            <div class="filters">
+                <h:form id="filter">
+                    <fieldset><legend class="sr">Category</legend>
+                    <h:selectOneRadio value="#{prodBean.category}" layout="list" styleClass="chips">
+                        <f:selectItem itemValue="All" itemLabel="All"/>
+                        <f:selectItems value="#{prodBean.categoryNames}"/>
+                        <f:ajax render=":results" onevent="shop.onFilter"/>
+                    </h:selectOneRadio>
+                    </fieldset>
                 </h:form>
-                 
-
-                <!-- Product Table -->
-              <h:form id="display">
-                    <h1><h:outputText value=" Product List"/></h1>
-                    <h:dataTable value="#{prodBean.listProductsByCategory()}" var="item" styleClass="table">
-                     
-                        <!-- Name Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Name"/>
-                            </f:facet>
-                            <h:outputText value="#{item.name}"/>
-                        </h:column>
-                        
-                       
-                        
-                        <!-- Description Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Description"/>
-                            </f:facet>
-                            <h:outputText value="#{item.description}"/>
-                        </h:column>
-                        
-                       
-                        
-                        <!-- Category Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Category"/>
-                            </f:facet>
-                            <h:outputText value="#{item.category}"/>
-                        </h:column>
-                        
-                        <!-- Picture Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Picture"/>
-                            </f:facet>
-                            <h:graphicImage library="images" name="#{prodBean.imageFilePath(item.productId)}" height="80px" width="80px"/>
-                        </h:column>
-                         <!-- Price Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Price"/>
-                            </f:facet>
-                            <h:outputText value="#{item.price}"/>
-                        </h:column>
-                        
-                        <!-- Add to Cart Column -->
-                        <h:column>
-                            <f:facet name="header">
-                                <h:outputText value="Add to Cart" styleClass="table-header"/>
-                            </f:facet>
-                            <h:commandButton id="bn" value="Add" action="#{cartBean.insert(item)}" onclick="alert('Added Successfully'); return false;" styleClass="btnd"/>
-                        </h:column>  
-                    </h:dataTable>
-                </h:form>
-            </center>
-        </h:body>
-   
-        <div id="footer">
-            <ui:include src="./resources/includes/footer.xhtml"/>
+                <label class="find"><span class="sr">Search products</span>
+                    <input type="search" id="find" placeholder="Search products" autocomplete="off"/>
+                </label>
+            </div>
+            <h:panelGroup id="results" layout="block">
+                <ui:include src="/WEB-INF/parts/productGrid.xhtml"><ui:param name="items" value="#{prodBean.listProductsByCategory()}"/></ui:include>
+            </h:panelGroup>
+            <p id="nomatch" class="empty" role="status" hidden="hidden">No products match your search. Try a shorter word or another category.</p>
         </div>
-    </f:view>
-</html>
+    </ui:define>
+</ui:composition>
